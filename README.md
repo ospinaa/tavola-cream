@@ -17,10 +17,12 @@ Página de Tavola Cream (cheesecakes de autor en Cali): portada con el postre fl
 - **Número de WhatsApp:** busca `wa.me/57` en `public/index.html`.
 - **Fotos:** carpeta `public/img/` en formato WebP. Ingredientes flotantes en `public/img/ing/` (`<sabor>0..5.webp`).
 
-Cada cambio que se sube a la rama `main` se publica solo en Netlify (cuando el proyecto de Netlify está conectado a este repositorio).
+Sitio publicado: https://ospinaa.github.io/tavola-cream/
+
+Cada cambio que se sube a la rama `main` se publica solo en GitHub Pages (`.github/workflows/pages.yml`). `netlify.toml` y `public/_headers` se dejan por si algún día se vuelve a Netlify.
 
 ## Seguridad
 
 - Sitio estático: no hay servidor, base de datos ni contraseñas.
-- HTTPS obligatorio (Netlify).
+- HTTPS obligatorio (GitHub Pages).
 - `public/_headers` limita lo que el navegador carga: solo la propia página y las fuentes de Google; nadie puede meter la página en un marco.
