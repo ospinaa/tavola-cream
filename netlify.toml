@@ -1,0 +1,5 @@
+# Configuración de Netlify: la página es estática, no necesita compilarse.
+# Solo se publica la carpeta public/ (el README y la configuración no quedan a la vista).
+[build]
+  publish = "public"
+  command = ""
