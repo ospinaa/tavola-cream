@@ -99,14 +99,14 @@ nav.main a:hover{background:color-mix(in srgb,var(--cream) 70%,transparent)}
 .arrow{width:56px;height:56px;border-radius:50%;border:2px solid var(--wine);background:var(--cream);color:var(--wine);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 0 var(--wine);transition:transform .15s,box-shadow .15s}
 .arrow:active{transform:translateY(3px);box-shadow:0 1px 0 var(--wine)}
 .arrow svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.tap{position:absolute;z-index:5;left:calc(50% + clamp(240px,min(30vw,42svh),430px)*.36);top:calc(61% + clamp(240px,min(30vw,42svh),430px)*.22);width:46px;height:46px;border-radius:50%;background:var(--cream);color:var(--wine);display:grid;place-items:center;box-shadow:0 6px 16px rgba(58,17,18,.22);pointer-events:none;transition:opacity .4s;animation:tapIn .6s 1.4s both}
-.tap svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:tapPress 2.6s 2s ease-in-out infinite;transform-origin:50% 80%}
-.tap::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--cream);opacity:0;animation:tapRing 2.6s 2s ease-out infinite}
+.tap{position:absolute;z-index:5;left:calc(50% + clamp(240px,min(30vw,42svh),430px)*.36);top:calc(61% + clamp(240px,min(30vw,42svh),430px)*.22);width:44px;height:44px;color:var(--wine);display:grid;place-items:center;rotate:-38deg;filter:drop-shadow(0 0 1.5px var(--cream)) drop-shadow(0 3px 6px rgba(58,17,18,.25));pointer-events:none;transition:opacity .4s;animation:tapIn .6s 1.4s both}
+.tap svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;animation:tapPress 2.6s 2s ease-in-out infinite;transform-origin:50% 80%}
+
 @keyframes tapIn{from{opacity:0;transform:scale(.6)}}
 @keyframes tapPress{0%,30%,100%{transform:none}12%{transform:scale(.86) translateY(1px)}}
-@keyframes tapRing{0%,8%{opacity:0;transform:scale(1)}12%{opacity:.9}45%,100%{opacity:0;transform:scale(1.9)}}
+
 .vit.used .tap{opacity:0}
-@media(max-width:760px){.name{top:21%;font-size:27vw}.cupwrap{top:49%;width:min(58vw,30svh)}.ground{top:calc(49% + min(58vw,30svh)*.5)}.tap{left:calc(50% + min(58vw,30svh)*.34);top:calc(49% - 10px);width:40px;height:40px}.nav{margin-left:0;width:100%;justify-content:space-between}.card{flex-basis:100%}.card p{display:none}.ing:nth-child(1){top:36%!important;left:12%!important}.ing:nth-child(2){top:33%!important;left:88%!important}}
+@media(max-width:760px){.name{top:21%;font-size:27vw}.cupwrap{top:49%;width:min(58vw,30svh)}.ground{top:calc(49% + min(58vw,30svh)*.5)}.tap{left:calc(50% + min(58vw,30svh)*.34);top:calc(49% - 10px);width:38px;height:38px}.nav{margin-left:0;width:100%;justify-content:space-between}.card{flex-basis:100%}.card p{display:none}.ing:nth-child(1){top:36%!important;left:12%!important}.ing:nth-child(2){top:33%!important;left:88%!important}}
 
 /* ticker */
 .marq{background:var(--wine);color:var(--cream);overflow:hidden;white-space:nowrap;padding:14px 0;font:400 clamp(20px,2.4vw,28px) var(--serif)}
