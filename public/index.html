@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tavola Cream</title>
-<meta name="description" content="Tavola Cream: cheesecakes de autor en vaso y tortas para compartir en Cali. Pide en la semana y recibe el sábado.">
+<meta name="description" content="Tavola Cream: cheesecakes de autor en vaso y tortas familiares en Cali. Pide por WhatsApp con entrega inmediata o programada.">
 <meta name="theme-color" content="#691213">
 <meta property="og:title" content="Tavola Cream · Cheesecakes en Cali">
-<meta property="og:description" content="Cheesecakes de autor en vaso y tortas para compartir. Pide por WhatsApp y recibe el sábado.">
+<meta property="og:description" content="Cheesecakes de autor en vaso y tortas familiares. Pide por WhatsApp en Cali.">
 <meta property="og:image" content="img/fresa.webp">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -127,6 +127,7 @@ html,body{overflow-x:clip}
 .fc .pic img{filter:drop-shadow(0 18px 14px rgba(58,17,18,.25))}
 .fc .bit{position:absolute;width:66px;top:-10px;right:10px;z-index:2;transition:transform .45s cubic-bezier(.3,1.5,.4,1)}
 .fc:hover .bit{transform:translate(8px,-10px) rotate(20deg)}
+.fc{grid-template-rows:auto auto 1fr auto}
 .fc h3{font-size:36px;color:var(--ink)}
 .fc p{margin:0;font-size:15px;color:#5a3a35;min-height:3.1em}
 .fc .sz{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -160,13 +161,37 @@ html,body{overflow-x:clip}
 #tortas .fine{color:#f1d6cf}
 @media(max-width:820px){.cake{grid-template-columns:none}.cake .pic{max-width:420px;margin:0 auto;width:100%}.cakes{gap:6px}.cakes button{padding:10px 8px;text-align:center}.cakes b{font-size:clamp(18px,5.4vw,24px)}.cakes small{font-size:12px}}
 
-/* promos */
-.promos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+/* clasicos + temporada */
+@media(min-width:1100px){.rail.static{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;margin-inline:0;padding:100px 0 22px}}
+.subh{font:400 clamp(30px,3.4vw,44px)/1.05 var(--serif);color:var(--wine);margin:0}
+.season{position:relative;margin-top:clamp(70px,8vw,110px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,4vw,50px);align-items:center;background:var(--c);border:2px solid var(--wine);border-radius:32px;padding:clamp(22px,3.5vw,44px);box-shadow:0 8px 0 var(--wine)}
+.season .pic{margin:clamp(-120px,-9vw,-70px) 0 0;transition:transform .5s cubic-bezier(.3,1.5,.4,1)}
+.season:hover .pic{transform:rotate(-4deg) translateY(-8px)}
+.season .pic img{filter:drop-shadow(0 22px 18px rgba(58,17,18,.28))}
+.season .bit{position:absolute;width:clamp(70px,8vw,110px);left:clamp(8px,2vw,30px);bottom:-26px;rotate:-14deg}
+.season .sticker{margin-bottom:14px}
+.season h3{font:400 clamp(52px,7vw,96px)/.9 var(--serif);color:var(--ink);margin:0 0 12px}
+.season p{font-family:var(--text);font-size:18px;color:#5a3a35;margin:0 0 20px;max-width:42ch}
+.season .sz{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px}
+.season .sz button{min-height:62px;border-radius:16px;border:2px solid var(--wine);background:var(--cream);color:var(--wine);cursor:pointer;display:grid;line-height:1.15;font-weight:700;font-size:18px;transition:background .2s,color .2s}
+.season .sz button small{font-weight:500;font-size:13px}
+.season .sz button:hover{background:var(--wine);color:var(--cream)}
+@media(max-width:760px){.season{grid-template-columns:none;text-align:left}.season .pic{width:70%;margin:-90px auto 0}}
+/* agotado */
+.fc.out .pic img,.season.out .pic img{filter:grayscale(.9) opacity(.55)}
+.fc.out .bit,.season.out .bit{opacity:.35}
+.sz button:disabled,.adds .btn:disabled,.flv button:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+.soldout{position:absolute;z-index:3;left:50%;top:38%;translate:-50% 0;rotate:-8deg;background:var(--ink,#3a1112);color:var(--cream);font:700 17px var(--sans);padding:8px 18px;border-radius:10px;white-space:nowrap}
+.season .soldout{top:20%;left:25%}
+/* mayorista */
+.promos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
 .pr{position:relative;background:var(--cream);border:2px solid var(--wine);border-radius:24px;padding:22px 20px 20px;display:grid;gap:4px;box-shadow:0 6px 0 var(--wine)}
 .pr .n{font:400 64px/1 var(--serif);color:var(--wine)}
 .pr .n small{font-size:20px}
 .pr .p{font-weight:700;font-size:20px}
 .pr .s{color:var(--mute);font-size:14.5px}
+.pr .btn{margin-top:14px;justify-self:start}
+.pr.wh .btn{background:var(--cream);color:var(--wine)}
 .pr .sticker{position:absolute;top:-12px;right:14px;font-size:13px}
 .pr.wh{background:var(--wine);color:var(--cream)}
 .pr.wh .n{color:var(--cream)}.pr.wh .s{color:#f1d6cf}
@@ -174,7 +199,7 @@ html,body{overflow-x:clip}
 .tabs{display:flex;gap:8px;margin:18px 0}
 .pk{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--wine);background:var(--cream);color:var(--wine);font-weight:600;cursor:pointer}
 .pk[aria-pressed=true]{background:var(--wine);color:var(--cream)}
-@media(max-width:900px){.promos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.promos{grid-template-columns:none}}
 
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0;counter-reset:s}
@@ -195,6 +220,7 @@ html,body{overflow-x:clip}
 .about .ph img{border-radius:220px 220px 24px 24px;border:2px solid var(--wine);aspect-ratio:3/4;object-fit:cover;width:100%}
 .about .ph .sticker{position:absolute;bottom:22px;right:-10px;font-size:16px}
 .about p{font-family:var(--text);font-size:18px}
+.about .sign{font:700 clamp(28px,3vw,36px) var(--hand);color:var(--wine);margin-top:22px}
 .vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
 .vals div{border-top:2px solid var(--wine);padding-top:10px}
 .vals b{display:block;font:700 28px/1 var(--hand);color:var(--wine)}
@@ -207,6 +233,9 @@ summary{cursor:pointer;list-style:none;display:flex;justify-content:space-betwee
 summary::after{content:"+";font:400 30px var(--sans)}
 details[open] summary::after{content:"–"}
 details p{margin:0 0 14px;color:var(--mute)}
+.faq h3{font:700 30px var(--hand);color:var(--wine);margin:30px 0 4px}
+.faq h3:first-of-type{margin-top:6px}
+.faq a{color:var(--wine);font-weight:600}
 
 footer{background:var(--wine);color:var(--cream);padding:60px 0 30px}
 footer .wm{width:min(80vw,560px);color:var(--cream);margin-bottom:28px}
@@ -258,7 +287,7 @@ aside.cart.open{transform:none}
   <div class="hd">
     <a href="#inicio" aria-label="Tavola Cream, inicio"><span class="wm"></span></a>
     <nav class="main" aria-label="Secciones">
-      <a href="#menu">Menú</a><a href="#tortas">Tortas</a><a href="#promos">Promos</a><a href="#nosotros">Nosotros</a><a href="#pedir">Cómo pedir</a>
+      <a href="#menu">Sabores</a><a href="#tortas">Tortas</a><a href="#mayorista">Mayoristas</a><a href="#nosotros">Nosotros</a><a href="#preguntas">Preguntas</a>
     </nav>
     <button class="cartbtn" id="cartBtn" aria-label="Abrir pedido">
       <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.4 11.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
@@ -296,10 +325,11 @@ aside.cart.open{transform:none}
 <section class="band" id="menu">
   <div class="wrap">
     <div class="head">
-      <h2>Todos los sabores</h2>
-      <p>Toca el tamaño y se agrega a tu pedido. Mezcla sabores del mismo tamaño y las promos se aplican solas.</p>
+      <h2>Sabores clásicos</h2>
+      <p>Los de siempre. Toca el tamaño y se agrega a tu pedido.</p>
     </div>
-    <div class="rail" id="rail"></div>
+    <div class="rail static" id="rail"></div>
+    <div id="season"></div>
   </div>
 </section>
 
@@ -307,42 +337,26 @@ aside.cart.open{transform:none}
   <div class="wrap cake">
     <div class="pic" id="cPic">
       <div class="spin" id="cSpin"><img id="cImg" src="img/torta.webp" alt="Cheesecake entero de frutos rojos"></div>
-      <span class="ring">para<br>compartir</span>
+      <span class="ring">tortas<br>familiares</span>
     </div>
     <div>
-      <h2>Tortas para compartir</h2>
+      <h2>Tortas familiares</h2>
       <p class="lead">Para cumpleaños, reuniones o porque sí. La misma receta del vaso, en tamaño familiar.</p>
       <div class="flv" id="cFlv" aria-label="Sabor de la torta"></div>
       <div class="cakes" id="cSizes" aria-label="Tamaño de la torta"></div>
       <button class="btn" id="cAdd"></button>
-      <p class="fine">Domicilio gratis en compras desde $100.000 para algunos sectores de Cali.</p>
+      <p class="fine">Domicilio gratis en pedidos superiores a $120.000 en algunas zonas de Cali.</p>
     </div>
   </div>
 </section>
 
-<section class="band stripes" id="promos">
+<section class="band stripes" id="mayorista">
   <div class="wrap">
     <div class="box head" style="margin-bottom:0">
-      <h2>Entre más, mejor</h2>
-      <p>Las promos se aplican solas en tu pedido.</p>
+      <h2>Sección mayorista</h2>
+      <p>Desde 18 unidades, para eventos, celebraciones y negocios. Si agregas 18 vasos del mismo tamaño a tu pedido, el precio mayorista se aplica solo.</p>
     </div>
-    <div class="tabs" id="pTabs"></div>
     <div class="promos" id="pGrid"></div>
-  </div>
-</section>
-
-<section class="band" id="pedir">
-  <div class="wrap">
-    <div class="head">
-      <h2>Cheesecake Saturday</h2>
-      <p>Reservas durante la semana y te lo entregamos el sábado, frío y recién hecho.</p>
-    </div>
-    <ol class="steps">
-      <li><b>Arma tu pedido</b><span>Elige sabores, tamaños y tortas aquí en la página.</span></li>
-      <li><b>Envíalo por WhatsApp</b><span>Te llega listo con el total y las promos aplicadas. Confirmamos y coordinamos el pago.</span></li>
-      <li><b>Recíbelo el sábado</b><span>Domicilio gratis desde $100.000 en algunas zonas de Cali.</span></li>
-    </ol>
-    <p class="fine">Pedidos mayoristas cualquier día de la semana, según disponibilidad y con 2 días de anticipación.</p>
   </div>
 </section>
 
@@ -353,26 +367,32 @@ aside.cart.open{transform:none}
     <div class="ph"><img src="img/chefs.webp" alt="Los dos chefs de Tavola sonriendo en la cocina"><span class="sticker">Hecho en Cali</span></div>
     <div>
       <h2>Una mesa para compartir</h2>
-      <p style="margin-top:18px">Tavola significa mesa en italiano. Somos dos cocineros que empezaron haciendo cheesecakes para los amigos, y ahora los preparamos cada semana en pequeñas tandas, con queso crema, base de galleta y salsas de fruta hechas en casa.</p>
-      <p>Cada mes inventamos un sabor de temporada, así que siempre hay algo nuevo para probar.</p>
-      <div class="vals">
-        <div><b>Sin horno</b><span>Cremosos y frescos, nunca secos.</span></div>
-        <div><b>Salsas caseras</b><span>Fruta de verdad, cocinada por nosotros.</span></div>
-        <div><b>Tandas pequeñas</b><span>Se hacen para tu pedido del sábado.</span></div>
-      </div>
-      <p class="fine">Texto de ejemplo para el prototipo: lo ajustamos con la historia real de la marca.</p>
+      <p style="margin-top:18px">Tavola nace de la pasión por la gastronomía y de una idea que nos inspira: la mesa es el lugar donde los sabores, las personas y los momentos se encuentran.</p>
+      <p>Inspirados en el significado italiano de <i>tavola</i>, construimos una propuesta alrededor de la repostería de autor, donde cada creación combina técnica, sensibilidad y búsqueda constante de nuevos sabores.</p>
+      <p>Nuestros cheesecakes son el punto de partida de una propuesta que evoluciona con cada temporada. Trabajamos con ingredientes cuidadosamente seleccionados, texturas equilibradas y preparaciones propias que dan identidad a cada creación.</p>
+      <p>Creemos en los detalles, en el valor de hacer las cosas bien y en el poder de un buen postre para convertir un momento cotidiano en algo memorable.</p>
+      <p class="sign">Tavola Cream. Postres de autor.</p>
     </div>
   </div>
 </section>
 
-<section class="band stripes">
+<section class="band stripes" id="preguntas">
   <div class="wrap">
     <div class="faq">
-      <h2 style="margin-bottom:16px">Preguntas</h2>
-      <details><summary>¿Cuándo entregan?</summary><p>Los sábados. Haz tu reserva entre semana y te confirmamos la hora por WhatsApp.</p></details>
-      <details><summary>¿Cuánto cuesta el domicilio?</summary><p>Es gratis en compras desde $100.000 para algunos sectores de Cali. Para otras zonas te contamos el valor al confirmar.</p></details>
-      <details><summary>¿Cuánto duran?</summary><p>Mantenlos en la nevera y disfrútalos dentro de los primeros días. Te damos las indicaciones con tu pedido.</p></details>
-      <details><summary>¿Venden al por mayor?</summary><p>Sí, en paquetes de 18 vasos: $144.000 los clásicos de 8 oz y $216.000 los grandes de 12 oz. Ideal para eventos o reventa.</p></details>
+      <h2 style="margin-bottom:16px">Preguntas frecuentes</h2>
+      <h3>Pedidos y entregas</h3>
+      <details><summary>¿Cuándo realizan las entregas?</summary><p>Contamos con disponibilidad para entregas según el inventario y los requerimientos de cada cliente. Si el producto está disponible y el pedido es inmediato, coordinamos su despacho en el menor tiempo posible. También puedes programar tu entrega para una fecha y horario específicos, según disponibilidad.</p></details>
+      <details><summary>¿Cuánto cuesta el domicilio?</summary><p>El costo del domicilio varía según la distancia y la zona de entrega. Al momento de realizar tu pedido, te informaremos el valor correspondiente.</p><p>En pedidos superiores a $120.000, ofrecemos domicilio gratuito en determinadas zonas de Cali.</p></details>
+      <details><summary>¿Con cuánta anticipación debo realizar mi pedido?</summary><p>Los pedidos pueden programarse con anticipación, sujetos a disponibilidad. Para tortas familiares y pedidos especiales, recomendamos consultar previamente.</p></details>
+      <details><summary>¿Puedo recoger mi pedido?</summary><p>Sí. Puedes coordinar directamente con nosotros la recogida de tu pedido, previa confirmación del horario y lugar de entrega.</p></details>
+      <h3>Productos y conservación</h3>
+      <details><summary>¿Qué sabores tienen disponibles?</summary><p>Nuestros sabores varían según la propuesta de temporada y las creaciones disponibles. Consulta nuestro <a href="#menu">menú actualizado</a> para conocer la oferta vigente.</p></details>
+      <details><summary>¿Cuánto tiempo duran los cheesecakes?</summary><p>Nuestros cheesecakes, tanto en presentación individual como familiar, tienen una vida útil de hasta 15 días, siempre que se mantengan bajo las condiciones de conservación indicadas: refrigeración constante a una temperatura no superior a 4 °C.</p></details>
+      <details><summary>¿Los productos contienen alérgenos?</summary><p>Nuestros productos pueden contener ingredientes alergénicos como leche, gluten, huevos y frutos secos, dependiendo de su preparación. Si tienes alguna alergia o restricción alimentaria, te recomendamos consultarnos antes de realizar tu pedido para verificar los ingredientes de cada producto.</p></details>
+      <h3>Compras y atención comercial</h3>
+      <details><summary>¿Qué medios de pago reciben?</summary><p>Aceptamos pagos mediante transferencia Nequi y llaves de Bre-B. Al confirmar tu pedido, te compartiremos los datos necesarios para realizar el pago.</p></details>
+      <details><summary>¿Cómo puedo realizar un pedido?</summary><p>Puedes realizar tu pedido a través de nuestros canales de atención, especialmente WhatsApp e Instagram. Te asesoraremos sobre los productos disponibles y coordinaremos los detalles de tu compra.</p></details>
+      <details><summary>¿Venden al por mayor?</summary><p>Sí. En Tavola contamos con alternativas para atender eventos, celebraciones, reuniones y pedidos de alto volumen.</p><p>También desarrollamos propuestas comerciales para establecimientos gastronómicos y negocios interesados en incorporar nuestros productos a su oferta. Para conocer las condiciones de distribución y venta al por mayor, puedes comunicarte con nosotros al <a href="https://wa.me/573057637671">305 763 7671</a> o al <a href="https://wa.me/573136871669">313 687 1669</a>.</p></details>
     </div>
   </div>
 </section>
@@ -384,7 +404,7 @@ aside.cart.open{transform:none}
     <div class="fcols">
       <div><b>Pedidos</b>WhatsApp 313 687 1669<br>WhatsApp 305 763 7671</div>
       <div><b>Síguenos</b><a href="https://www.instagram.com/tavolacream/">Instagram @tavolacream</a><a href="https://www.tiktok.com/@tavola.cream">TikTok @tavola.cream</a></div>
-      <div><b>Entregas</b>Cada sábado en Cali, Colombia</div>
+      <div><b>Entregas</b>Inmediatas o programadas en Cali, Colombia</div>
     </div>
     <small>Prototipo. Algunas fotos de producto son ilustrativas.</small>
   </div>
@@ -412,13 +432,22 @@ const cop=n=>'$'+n.toLocaleString('es-CO');
 const WA='573136871669';
 const reduce=false; // las animaciones son parte de la marca: se muestran siempre
 const FL=[
-  {id:'fresa',name:'Fresa',a:'#f7cdd2',b:'#f1b4bc',fi:'#a3192a',c:'#f6c9cf',tag:'sabor del mes',desc:'Queso crema sobre base de galleta, con mermelada de fresa casera en trozos.'},
-  {id:'lulo',name:'Lulo',a:'#ffdcae',b:'#fbc98a',fi:'#b65a06',c:'#fdd29c',desc:'El sabor del Valle: salsa de lulo ácida y dulce sobre crema suave.'},
+  {id:'fresa',name:'Fresa',a:'#f7cdd2',b:'#f1b4bc',fi:'#a3192a',c:'#f6c9cf',desc:'Queso crema sobre base de galleta, con mermelada de fresa casera en trozos.'},
+  {id:'lulo',name:'Lulo',season:1,tag:'sabor de temporada',a:'#ffdcae',b:'#fbc98a',fi:'#b65a06',c:'#fdd29c',desc:'El sabor del Valle: salsa de lulo ácida y dulce sobre crema suave.'},
   {id:'arequipe',name:'Arequipe',a:'#f3d6b0',b:'#e9c18e',fi:'#7c4113',c:'#efcfa2',desc:'Arequipe brillante con crocante de galleta, para los más golosos.'},
-  {id:'cafe',name:'Café',a:'#e2cfbd',b:'#d2b8a0',fi:'#42281a',c:'#dcc6b1',desc:'Crema de café con galleta de chocolate triturada encima.'},
+  {id:'cafe',name:'Café & oreo',a:'#e2cfbd',b:'#d2b8a0',fi:'#42281a',c:'#dcc6b1',desc:'Crema de café con galleta de chocolate triturada encima.'},
   {id:'limon',name:'Limón',a:'#ebf2bd',b:'#dce8a0',fi:'#4f6312',c:'#e4eeb0',desc:'Fresco y cítrico, con ralladura de limón y migas de galleta.'}
 ];
-const SZ={8:{label:'Clásico 8 oz',u:10000,packs:{3:28000,5:46000,8:73000,18:144000}},12:{label:'Grande 12 oz',u:14000,packs:{3:39000,5:64000,8:100000,18:216000}}};
+FL.sort((a,b)=>(a.season||0)-(b.season||0));
+const CLASSIC=['fresa','limon','arequipe','cafe'];
+FL.sort((a,b)=>(a.season?9:CLASSIC.indexOf(a.id))-(b.season?9:CLASSIC.indexOf(b.id)));
+/* Disponibilidad: hoja de Google publicada como CSV. Columnas: Producto, Estado (Disponible / Agotado).
+   Mientras SHEET esté vacío o no cargue, todo se muestra disponible. */
+const SHEET='https://docs.google.com/spreadsheets/d/1IIXtEazXOcvAvA7mP5kXw0CoH-Bg6Zozo7ztzzo2O_E/gviz/tq?tqx=out:csv';
+const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+let OUT=new Set();
+const isOut=name=>OUT.has(norm(name));
+const SZ={8:{label:'Clásico 8 oz',u:10000,packs:{18:144000}},12:{label:'Grande 12 oz',u:14000,packs:{18:216000}}};
 const CK={flv:['Frutos rojos','Café con oreo','Lulo','Maracuyá','Arequipe'],sizes:[{id:'p',n:'Pequeña',cm:18,g:'1.100 g',p:70000},{id:'m',n:'Mediana',cm:22,g:'1.600 g',p:100000},{id:'g',n:'Grande',cm:25,g:'2.200 g',p:120000}]};
 /* where the six ingredient pieces sit around the cup: x%, y%, width, blurred */
 const SLOT=[[22,22,'clamp(70px,9vw,140px)',0],[79,18,'clamp(60px,7vw,110px)',1],[12,58,'clamp(80px,10vw,150px)',0],[87,52,'clamp(70px,8.5vw,130px)',0],[30,80,'clamp(50px,5vw,80px)',1],[71,78,'clamp(55px,6vw,90px)',0]];
@@ -433,7 +462,7 @@ function paint(){
   $('#vTitle').textContent='Cheesecake de '+f.name.toLowerCase();
   $('#vTag').textContent=f.tag||'';
   $('#vDesc').textContent=f.desc;
-  $('#vAdds').innerHTML=[8,12].map(k=>`<button class="btn" data-add="${f.id}" data-s="${k}">Agregar ${k} oz <small>${cop(SZ[k].u)}</small></button>`).join('');
+  $('#vAdds').innerHTML=isOut(f.name)?'<button class="btn" disabled>Agotado por hoy</button>':[8,12].map(k=>`<button class="btn" data-add="${f.id}" data-s="${k}">Agregar ${k} oz <small>${cop(SZ[k].u)}</small></button>`).join('');
   $('#vDots').innerHTML=FL.map((x,i)=>`<button aria-label="${x.name}" aria-current="${i===vi}" data-i="${i}"></button>`).join('');
 }
 function go(n){
@@ -458,21 +487,30 @@ const hdr=$('#hdr');
 const solid=()=>hdr.classList.toggle('solid',scrollY>vit.offsetHeight-80);
 addEventListener('scroll',solid,{passive:true});solid();
 
-const mqt='<span>Cheesecake Saturday</span><i>hecho a mano</i><span>Entregas cada sábado en Cali</span><i>sin horno</i><span>Domicilio gratis desde $100.000</span><i>sabor nuevo cada mes</i>';
+const mqt='<span>Postres de autor</span><i>hecho en Cali</i><span>Cheesecakes en vaso y tortas familiares</span><i>sabor de temporada</i><span>Domicilio gratis desde $120.000 en algunas zonas</span><i>para compartir</i>';
 $('#mq').innerHTML=mqt+mqt;
 
-$('#rail').innerHTML=FL.map(f=>`<article class="fc" style="--c:${f.c}">${f.tag?`<span class="sticker tag">${f.tag}</span>`:''}<img class="bit" src="img/ing/${f.id}1.webp" alt=""><div class="pic"><img src="img/${f.id}.webp" alt="Cheesecake de ${f.name}"></div><h3>${f.name}</h3><p>${f.desc}</p><div class="sz">${[8,12].map(k=>`<button data-add="${f.id}" data-s="${k}"><small>Agregar ${k} oz</small>${cop(SZ[k].u)}</button>`).join('')}</div></article>`).join('');
-$('#rail').onclick=e=>{const b=e.target.closest('[data-add]');if(!b)return;const f=FL.find(x=>x.id===b.dataset.add),k=+b.dataset.s;add({k:'v'+f.id+k,kind:'vaso',size:k,name:f.name,sub:SZ[k].label,img:f.id,unit:SZ[k].u},1,b.closest('.fc').querySelector('.pic img'))};
+const sizeBtns=f=>isOut(f.name)?'':[8,12].map(k=>`<button data-add="${f.id}" data-s="${k}"><small>Agregar ${k} oz</small>${cop(SZ[k].u)}</button>`).join('');
+function renderMenu(){
+  $('#rail').innerHTML=FL.filter(f=>!f.season).map(f=>`<article class="fc${isOut(f.name)?' out':''}" style="--c:${f.c}">${isOut(f.name)?'<span class="soldout">Agotado</span>':''}<img class="bit" src="img/ing/${f.id}1.webp" alt=""><div class="pic"><img src="img/${f.id}.webp" alt="Cheesecake de ${f.name}"></div><h3>${f.name}</h3><p>${f.desc}</p><div class="sz">${sizeBtns(f)}</div></article>`).join('');
+  const t=FL.find(f=>f.season);
+  $('#season').innerHTML=t?`<article class="season${isOut(t.name)?' out':''}" style="--c:${t.c}">${isOut(t.name)?'<span class="soldout">Agotado</span>':''}<div class="pic"><img src="img/${t.id}.webp" alt="Cheesecake de ${t.name}"></div><img class="bit" src="img/ing/${t.id}0.webp" alt=""><div><span class="sticker">Sabor de temporada</span><h3>${t.name}</h3><p>${t.desc} Disponible por tiempo limitado.</p><div class="sz">${sizeBtns(t)}</div></div></article>`:'';
+}
+renderMenu();
+const menuAdd=e=>{const b=e.target.closest('[data-add]');if(!b)return;const f=FL.find(x=>x.id===b.dataset.add),k=+b.dataset.s;add({k:'v'+f.id+k,kind:'vaso',size:k,name:f.name,sub:SZ[k].label,img:f.id,unit:SZ[k].u},1,b.closest('.fc,.season').querySelector('.pic img'))};
+$('#rail').onclick=menuAdd;$('#season').onclick=menuAdd;
 
 let cs='m',cf=CK.flv[0];
 const CKIMG={'Frutos rojos':'torta','Café con oreo':'torta-cafe','Lulo':'torta-lulo','Maracuyá':'torta-maracuya','Arequipe':'torta-arequipe'};
 Object.values(CKIMG).forEach(n=>{new Image().src='img/'+n+'.webp'});
 function renderCake(){
-  $('#cFlv').innerHTML=CK.flv.map(f=>`<button data-f="${f}" aria-pressed="${f===cf}">${f}</button>`).join('');
+  if(isOut('Torta '+cf)){const ok=CK.flv.find(f=>!isOut('Torta '+f));if(ok)cf=ok}
+  $('#cFlv').innerHTML=CK.flv.map(f=>`<button data-f="${f}" aria-pressed="${f===cf}"${isOut('Torta '+f)?' disabled title="Agotado"':''}>${f}${isOut('Torta '+f)?' · agotado':''}</button>`).join('');
   $('#cSizes').innerHTML=CK.sizes.map(s=>`<button data-c="${s.id}" aria-pressed="${s.id===cs}"><small>${s.n} · ${s.cm} cm</small><b>${cop(s.p)}</b><small>${s.g} aprox.</small></button>`).join('');
   const s=CK.sizes.find(x=>x.id===cs);
   $('#cImg').style.transform=`scale(${({p:.8,m:.91,g:1})[cs]})`;
-  $('#cAdd').textContent=`Agregar torta ${s.n.toLowerCase()} de ${cf.toLowerCase()} · ${cop(s.p)}`;
+  const allOut=CK.flv.every(f=>isOut('Torta '+f));$('#cAdd').disabled=allOut;
+  $('#cAdd').textContent=allOut?'Tortas agotadas por hoy':`Agregar torta ${s.n.toLowerCase()} de ${cf.toLowerCase()} · ${cop(s.p)}`;
 }
 let ckBusy=false;
 $('#cFlv').onclick=e=>{const b=e.target.closest('[data-f]');if(!b||b.dataset.f===cf||ckBusy)return;cf=b.dataset.f;renderCake();ckBusy=true;const sp=$('#cSpin'),im=$('#cImg');sp.classList.remove('in');sp.classList.add('out');
@@ -483,14 +521,10 @@ renderCake();
 const cPic=$('#cPic');
 if(!reduce)addEventListener('scroll',()=>{const r=cPic.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;cPic.style.setProperty('--rot',(r.top*.15).toFixed(1)+'deg')},{passive:true});
 
-let pt=8;
-function renderPromos(){
-  $('#pTabs').innerHTML=[8,12].map(k=>`<button class="pk" data-p="${k}" aria-pressed="${k===pt}">${SZ[k].label}</button>`).join('');
-  const s=SZ[pt];
-  $('#pGrid').innerHTML=[3,5,8,18].map(n=>{const p=s.packs[n],sv=s.u*n-p;return `<div class="pr ${n===18?'wh':''}">${n===18?'<span class="sticker" style="background:var(--blue);color:var(--wine)">Mayorista</span>':n===8?'<span class="sticker">Más ahorro</span>':''}<span class="n">${n}<small> vasos</small></span><span class="p">${cop(p)}</span><span class="s">${cop(Math.round(p/n))} cada uno · ahorras ${cop(sv)}</span></div>`}).join('');
-}
-$('#pTabs').onclick=e=>{const b=e.target.closest('[data-p]');if(b){pt=+b.dataset.p;renderPromos()}};
-renderPromos();
+const WAM='573057637671';
+const waLink=t=>`https://wa.me/${WAM}?text=${encodeURIComponent(t)}`;
+$('#pGrid').innerHTML=[8,12].map(k=>{const p=SZ[k].packs[18];return `<div class="pr"><span class="n">18<small> vasos</small></span><span class="p">${cop(p)}</span><span class="s">${SZ[k].label} · ${cop(p/18)} cada uno</span><a class="btn" href="${waLink('Hola Tavola, quiero hacer un pedido mayorista de 18 vasos '+SZ[k].label.toLowerCase()+'.')}" target="_blank" rel="noopener">Pedir por WhatsApp</a></div>`}).join('')
+  +`<div class="pr wh"><span class="sticker" style="background:var(--blue);color:var(--wine)">Eventos y negocios</span><span class="n">Tortas<small> al por mayor</small></span><span class="s">Para eventos, celebraciones, restaurantes y cafés. Te enviamos una propuesta según cantidades y fechas.</span><a class="btn" href="${waLink('Hola Tavola, quiero cotizar tortas al por mayor.')}" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div>`;
 
 const G=['post-arequipe','galletas','post-tapas','cumple','post-choco','post-cafe','poster'];
 const gh=G.map((g,i)=>`<img src="img/${g}.webp" alt="" style="--r:${i%2?1.5:-1.5}deg">`).join('');
@@ -500,7 +534,7 @@ let cart=[];
 try{cart=JSON.parse(localStorage.getItem('tavola-cart')||'[]')}catch(e){}
 const save=()=>{try{localStorage.setItem('tavola-cart',JSON.stringify(cart))}catch(e){}};
 function best(n,s){const c=[0];for(let i=1;i<=n;i++){c[i]=c[i-1]+s.u;for(const [k,p] of Object.entries(s.packs)){if(i>=+k)c[i]=Math.min(c[i],c[i-k]+p)}}return c[n]}
-function totals(){let full=0,tot=0;const lines=[];for(const k of [8,12]){const n=cart.filter(i=>i.size==k).reduce((a,i)=>a+i.q,0);if(!n)continue;const f=n*SZ[k].u,b=best(n,SZ[k]);full+=f;tot+=b;if(b<f)lines.push(`${n} vasos ${SZ[k].label.toLowerCase()}: ahorras ${cop(f-b)}`)}
+function totals(){let full=0,tot=0;const lines=[];for(const k of [8,12]){const n=cart.filter(i=>i.size==k).reduce((a,i)=>a+i.q,0);if(!n)continue;const f=n*SZ[k].u,b=best(n,SZ[k]);full+=f;tot+=b;if(b<f)lines.push(`${n} vasos ${SZ[k].label.toLowerCase()} a precio mayorista: ahorras ${cop(f-b)}`)}
   for(const i of cart.filter(i=>i.kind==='torta')){full+=i.unit*i.q;tot+=i.unit*i.q}return{full,tot,lines}}
 function fly(from){
   if(reduce||!from)return;const r=from.getBoundingClientRect(),t=$('#cartBtn').getBoundingClientRect();
@@ -514,8 +548,8 @@ function renderCart(){
   $('#cBody').innerHTML=cart.length?cart.map((i,x)=>`<div class="li"><img src="img/${i.img}.webp" alt=""><div><b>${i.name}</b><small>${i.sub} · ${cop(i.unit)}</small></div><div class="qty"><button data-m="${x}" aria-label="Uno menos">−</button><output>${i.q}</output><button data-p="${x}" aria-label="Uno más">+</button></div></div>`).join(''):'<div class="empty"><span class="hand">tu mesa está vacía</span>Agrega un cheesecake del menú para empezar.</div>';
   const t=totals();
   $('#cTot').innerHTML=cart.length?`${t.lines.map(l=>`<div class="save"><span>${l}</span></div>`).join('')}<div class="big"><span>Total</span><span>${cop(t.tot)}</span></div>`:'';
-  const left=100000-t.tot;
-  $('#cShip').innerHTML=cart.length?(left>0?`Te faltan ${cop(left)} para el domicilio gratis<div class="bar"><i style="width:${Math.min(100,t.tot/1000)}%"></i></div>`:'Tienes domicilio gratis en algunos sectores de Cali<div class="bar"><i style="width:100%"></i></div>'):'';
+  const left=120000-t.tot;
+  $('#cShip').innerHTML=cart.length?(left>0?`Te faltan ${cop(left)} para el domicilio gratis<div class="bar"><i style="width:${Math.min(100,t.tot/1200)}%"></i></div>`:'Tienes domicilio gratis en algunos sectores de Cali<div class="bar"><i style="width:100%"></i></div>'):'';
   $('#send').disabled=!cart.length;$('#send').style.opacity=cart.length?1:.5;
 }
 $('#cBody').onclick=e=>{const m=e.target.closest('[data-m]'),p=e.target.closest('[data-p]');if(m){const i=cart[+m.dataset.m];i.q--;if(i.q<1)cart.splice(+m.dataset.m,1)}if(p)cart[+p.dataset.p].q++;save();renderCart()};
@@ -523,10 +557,16 @@ const open=o=>{$('#cart').classList.toggle('open',o);$('#scrim').classList.toggl
 $('#cartBtn').onclick=()=>open(true);$('#cClose').onclick=()=>open(false);$('#scrim').onclick=()=>open(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
 $('#cForm').onsubmit=e=>{e.preventDefault();if(!cart.length)return;const t=totals();
-  const msg=['¡Hola Tavola! Quiero hacer este pedido para el sábado:','',...cart.map(i=>`• ${i.q} × ${i.name} (${i.sub})`),'',...t.lines.map(l=>'Promo: '+l),`Total: ${cop(t.tot)}`,'',`Nombre: ${$('#fName').value}`,$('#fZone').value&&`Barrio: ${$('#fZone').value}`,$('#fAddr').value&&`Dirección: ${$('#fAddr').value}`,$('#fNote').value&&`Notas: ${$('#fNote').value}`].filter(x=>x!==''&&x!==false).join('\n');
+  const msg=['¡Hola Tavola! Quiero hacer este pedido:','',...cart.map(i=>`• ${i.q} × ${i.name} (${i.sub})`),'',...t.lines.map(l=>'Mayorista: '+l),`Total: ${cop(t.tot)}`,'',`Nombre: ${$('#fName').value}`,$('#fZone').value&&`Barrio: ${$('#fZone').value}`,$('#fAddr').value&&`Dirección: ${$('#fAddr').value}`,$('#fNote').value&&`Notas: ${$('#fNote').value}`,'','¿Lo quiero para ya o para una fecha específica? Te confirmo por aquí.'].filter(x=>x!==''&&x!==false).join('\n');
   const a=document.createElement('a');a.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();toast('Abriendo WhatsApp')};
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2000)}
 renderCart();
+if(SHEET)fetch(SHEET,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(csv=>{
+  const rows=csv.trim().split(/\r?\n/).map(l=>(l.match(/("([^"]|"")*"|[^,]*)(,|$)/g)||[]).map(c=>c.replace(/,$/,'').replace(/^"|"$/g,'').replace(/""/g,'"')));
+  OUT=new Set(rows.slice(1).filter(r=>norm(r[1]).startsWith('agot')).map(r=>norm(r[0])));
+  cart=cart.filter(i=>!isOut(i.kind==='torta'?'Torta '+i.name.replace(/^Torta de /i,''):i.name));save();
+  paint();renderMenu();renderCake();$('#cImg').src='img/'+CKIMG[cf]+'.webp';renderCart();
+}).catch(()=>{});
 }
 
 /* al cargar, el postre sube flotando a su lugar */
