@@ -345,7 +345,7 @@ aside.cart.open{transform:none}
       <div class="flv" id="cFlv" aria-label="Sabor de la torta"></div>
       <div class="cakes" id="cSizes" aria-label="Tamaño de la torta"></div>
       <button class="btn" id="cAdd"></button>
-      <p class="fine">Domicilio gratis en pedidos superiores a $120.000 en algunas zonas de Cali.</p>
+      <p class="fine">Domicilio gratis en pedidos superiores a <span class="freeamt">$120.000</span> en algunas zonas de Cali.</p>
     </div>
   </div>
 </section>
@@ -382,7 +382,7 @@ aside.cart.open{transform:none}
       <h2 style="margin-bottom:16px">Preguntas frecuentes</h2>
       <h3>Pedidos y entregas</h3>
       <details><summary>¿Cuándo realizan las entregas?</summary><p>Contamos con disponibilidad para entregas según el inventario y los requerimientos de cada cliente. Si el producto está disponible y el pedido es inmediato, coordinamos su despacho en el menor tiempo posible. También puedes programar tu entrega para una fecha y horario específicos, según disponibilidad.</p></details>
-      <details><summary>¿Cuánto cuesta el domicilio?</summary><p>El costo del domicilio varía según la distancia y la zona de entrega. Al momento de realizar tu pedido, te informaremos el valor correspondiente.</p><p>En pedidos superiores a $120.000, ofrecemos domicilio gratuito en determinadas zonas de Cali.</p></details>
+      <details><summary>¿Cuánto cuesta el domicilio?</summary><p>El costo del domicilio varía según la distancia y la zona de entrega. Al momento de realizar tu pedido, te informaremos el valor correspondiente.</p><p>En pedidos superiores a <span class="freeamt">$120.000</span>, ofrecemos domicilio gratuito en determinadas zonas de Cali.</p></details>
       <details><summary>¿Con cuánta anticipación debo realizar mi pedido?</summary><p>Los pedidos pueden programarse con anticipación, sujetos a disponibilidad. Para tortas familiares y pedidos especiales, recomendamos consultar previamente.</p></details>
       <details><summary>¿Puedo recoger mi pedido?</summary><p>Sí. Puedes coordinar directamente con nosotros la recogida de tu pedido, previa confirmación del horario y lugar de entrega.</p></details>
       <h3>Productos y conservación</h3>
@@ -442,8 +442,10 @@ FL.sort((a,b)=>(a.season||0)-(b.season||0));
 const CLASSIC=['fresa','limon','arequipe','cafe'];
 FL.sort((a,b)=>(a.season?9:CLASSIC.indexOf(a.id))-(b.season?9:CLASSIC.indexOf(b.id)));
 /* Disponibilidad: hoja de Google publicada como CSV. Columnas: Producto, Estado (Disponible / Agotado).
-   Mientras SHEET esté vacío o no cargue, todo se muestra disponible. */
-const SHEET='https://docs.google.com/spreadsheets/d/1IIXtEazXOcvAvA7mP5kXw0CoH-Bg6Zozo7ztzzo2O_E/gviz/tq?tqx=out:csv';
+   Pestaña Precios: Concepto, Precio. Si la hoja no carga, todo se muestra disponible con los precios de abajo. */
+const SHEET_ID='1rOuhPA2Ac22c5KrlJusHezKn0HZjOrf3xYtt9umy3Oo';
+const sheetCsv=n=>`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(n)}`;
+let FREE=120000;
 const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 let OUT=new Set();
 const isOut=name=>OUT.has(norm(name));
@@ -487,7 +489,7 @@ const hdr=$('#hdr');
 const solid=()=>hdr.classList.toggle('solid',scrollY>vit.offsetHeight-80);
 addEventListener('scroll',solid,{passive:true});solid();
 
-const mqt='<span>Postres de autor</span><i>hecho en Cali</i><span>Cheesecakes en vaso y tortas familiares</span><i>sabor de temporada</i><span>Domicilio gratis desde $120.000 en algunas zonas</span><i>para compartir</i>';
+const mqt='<span>Postres de autor</span><i>hecho en Cali</i><span>Cheesecakes en vaso y tortas familiares</span><i>sabor de temporada</i><span>Domicilio gratis desde <b class="freeamt" style="font-weight:inherit">$120.000</b> en algunas zonas</span><i>para compartir</i>';
 $('#mq').innerHTML=mqt+mqt;
 
 const sizeBtns=f=>isOut(f.name)?'':[8,12].map(k=>`<button data-add="${f.id}" data-s="${k}"><small>Agregar ${k} oz</small>${cop(SZ[k].u)}</button>`).join('');
@@ -523,8 +525,9 @@ if(!reduce)addEventListener('scroll',()=>{const r=cPic.getBoundingClientRect();i
 
 const WAM='573057637671';
 const waLink=t=>`https://wa.me/${WAM}?text=${encodeURIComponent(t)}`;
-$('#pGrid').innerHTML=[8,12].map(k=>{const p=SZ[k].packs[18];return `<div class="pr"><span class="n">18<small> vasos</small></span><span class="p">${cop(p)}</span><span class="s">${SZ[k].label} · ${cop(p/18)} cada uno</span><a class="btn" href="${waLink('Hola Tavola, quiero hacer un pedido mayorista de 18 vasos '+SZ[k].label.toLowerCase()+'.')}" target="_blank" rel="noopener">Pedir por WhatsApp</a></div>`}).join('')
-  +`<div class="pr wh"><span class="sticker" style="background:var(--blue);color:var(--wine)">Eventos y negocios</span><span class="n">Tortas<small> al por mayor</small></span><span class="s">Para eventos, celebraciones, restaurantes y cafés. Te enviamos una propuesta según cantidades y fechas.</span><a class="btn" href="${waLink('Hola Tavola, quiero cotizar tortas al por mayor.')}" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div>`;
+function renderWholesale(){$('#pGrid').innerHTML=[8,12].map(k=>{const p=SZ[k].packs[18];return `<div class="pr"><span class="n">18<small> vasos</small></span><span class="p">${cop(p)}</span><span class="s">${SZ[k].label} · ${cop(Math.round(p/18))} cada uno</span><a class="btn" href="${waLink('Hola Tavola, quiero hacer un pedido mayorista de 18 vasos '+SZ[k].label.toLowerCase()+'.')}" target="_blank" rel="noopener">Pedir por WhatsApp</a></div>`}).join('')
+  +`<div class="pr wh"><span class="sticker" style="background:var(--blue);color:var(--wine)">Eventos y negocios</span><span class="n">Tortas<small> al por mayor</small></span><span class="s">Para eventos, celebraciones, restaurantes y cafés. Te enviamos una propuesta según cantidades y fechas.</span><a class="btn" href="${waLink('Hola Tavola, quiero cotizar tortas al por mayor.')}" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div>`}
+renderWholesale();
 
 const G=['post-arequipe','galletas','post-tapas','cumple','post-choco','post-cafe','poster'];
 const gh=G.map((g,i)=>`<img src="img/${g}.webp" alt="" style="--r:${i%2?1.5:-1.5}deg">`).join('');
@@ -548,8 +551,8 @@ function renderCart(){
   $('#cBody').innerHTML=cart.length?cart.map((i,x)=>`<div class="li"><img src="img/${i.img}.webp" alt=""><div><b>${i.name}</b><small>${i.sub} · ${cop(i.unit)}</small></div><div class="qty"><button data-m="${x}" aria-label="Uno menos">−</button><output>${i.q}</output><button data-p="${x}" aria-label="Uno más">+</button></div></div>`).join(''):'<div class="empty"><span class="hand">tu mesa está vacía</span>Agrega un cheesecake del menú para empezar.</div>';
   const t=totals();
   $('#cTot').innerHTML=cart.length?`${t.lines.map(l=>`<div class="save"><span>${l}</span></div>`).join('')}<div class="big"><span>Total</span><span>${cop(t.tot)}</span></div>`:'';
-  const left=120000-t.tot;
-  $('#cShip').innerHTML=cart.length?(left>0?`Te faltan ${cop(left)} para el domicilio gratis<div class="bar"><i style="width:${Math.min(100,t.tot/1200)}%"></i></div>`:'Tienes domicilio gratis en algunos sectores de Cali<div class="bar"><i style="width:100%"></i></div>'):'';
+  const left=FREE-t.tot;
+  $('#cShip').innerHTML=cart.length?(left>0?`Te faltan ${cop(left)} para el domicilio gratis<div class="bar"><i style="width:${Math.min(100,t.tot/FREE*100)}%"></i></div>`:'Tienes domicilio gratis en algunos sectores de Cali<div class="bar"><i style="width:100%"></i></div>'):'';
   $('#send').disabled=!cart.length;$('#send').style.opacity=cart.length?1:.5;
 }
 $('#cBody').onclick=e=>{const m=e.target.closest('[data-m]'),p=e.target.closest('[data-p]');if(m){const i=cart[+m.dataset.m];i.q--;if(i.q<1)cart.splice(+m.dataset.m,1)}if(p)cart[+p.dataset.p].q++;save();renderCart()};
@@ -561,12 +564,24 @@ $('#cForm').onsubmit=e=>{e.preventDefault();if(!cart.length)return;const t=total
   const a=document.createElement('a');a.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();toast('Abriendo WhatsApp')};
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2000)}
 renderCart();
-if(SHEET)fetch(SHEET,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(csv=>{
-  const rows=csv.trim().split(/\r?\n/).map(l=>(l.match(/("([^"]|"")*"|[^,]*)(,|$)/g)||[]).map(c=>c.replace(/,$/,'').replace(/^"|"$/g,'').replace(/""/g,'"')));
-  OUT=new Set(rows.slice(1).filter(r=>norm(r[1]).startsWith('agot')).map(r=>norm(r[0])));
+const parseCsv=csv=>csv.trim().split(/\r?\n/).map(l=>(l.match(/("([^"]|"")*"|[^,]*)(,|$)/g)||[]).slice(0,-1).map(c=>c.replace(/,$/,'').replace(/^"|"$/g,'').replace(/""/g,'"')));
+const getTab=n=>fetch(sheetCsv(n),{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(parseCsv);
+const col=(rows,name)=>rows.length?rows[0].findIndex(h=>norm(h).startsWith(name)):-1;
+Promise.allSettled([getTab('Disponibilidad'),getTab('Precios')]).then(([d,pr])=>{
+  if(d.status==='fulfilled'){const r=d.value,ip=col(r,'producto'),ie=col(r,'estado');
+    if(ip>=0&&ie>=0)OUT=new Set(r.slice(1).filter(x=>norm(x[ie]).startsWith('agot')).map(x=>norm(x[ip])))}
+  if(pr.status==='fulfilled'){const r=pr.value,ic=col(r,'concepto'),iv=col(r,'precio');
+    if(ic>=0&&iv>=0){const P={};r.slice(1).forEach(x=>{const v=+String(x[iv]||'').replace(/[^\d]/g,'');if(v>0)P[norm(x[ic])]=v});
+      const g=k=>Object.keys(P).find(n=>n.startsWith(k));const set=(k,f)=>{const n=g(k);if(n)f(P[n])};
+      set('vaso 8',v=>SZ[8].u=v);set('vaso 12',v=>SZ[12].u=v);
+      set('mayorista 18 vasos 8',v=>SZ[8].packs[18]=v);set('mayorista 18 vasos 12',v=>SZ[12].packs[18]=v);
+      set('torta pequena',v=>CK.sizes[0].p=v);set('torta mediana',v=>CK.sizes[1].p=v);set('torta grande',v=>CK.sizes[2].p=v);
+      set('domicilio gratis',v=>FREE=v);
+      cart.forEach(i=>{if(i.kind==='vaso')i.unit=SZ[i.size].u;else{const z=CK.sizes.find(s=>i.sub.startsWith(s.n));if(z)i.unit=z.p}});
+      document.querySelectorAll('.freeamt').forEach(e=>e.textContent=cop(FREE));renderWholesale()}}
   cart=cart.filter(i=>!isOut(i.kind==='torta'?'Torta '+i.name.replace(/^Torta de /i,''):i.name));save();
   paint();renderMenu();renderCake();$('#cImg').src='img/'+CKIMG[cf]+'.webp';renderCart();
-}).catch(()=>{});
+});
 }
 
 /* al cargar, el postre sube flotando a su lugar */
