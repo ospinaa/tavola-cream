@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers: sirve la carpeta public/ como sitio estático
+  "name": "tavola-cream",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true,
+  "preview_urls": true
+}
