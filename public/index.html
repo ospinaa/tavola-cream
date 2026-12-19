@@ -53,7 +53,7 @@ nav.main a:hover{background:color-mix(in srgb,var(--cream) 70%,transparent)}
 @media(max-width:860px){nav.main{display:none}.cartbtn{margin-left:auto}}
 
 /* ===== vitrina ===== */
-.vit{--a:#f7cdd2;--b:#f1b4bc;--fi:#a3192a;position:relative;height:100svh;min-height:600px;max-height:1000px;overflow:hidden;touch-action:pan-y;
+.vit{--a:var(--cream);--b:var(--blue);--fi:#a3192a;position:relative;height:100svh;min-height:600px;max-height:1000px;overflow:hidden;touch-action:pan-y;
   background:repeating-linear-gradient(90deg,var(--a) 0 clamp(40px,5vw,72px),var(--b) clamp(40px,5vw,72px) clamp(80px,10vw,144px))}
 .vit .wash{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 50%,color-mix(in srgb,var(--cream) 60%,transparent),transparent 70%);pointer-events:none}
 .name{position:absolute;left:0;right:0;top:25%;translate:0 -50%;text-align:center;font:400 clamp(110px,24vw,380px)/.8 var(--serif);color:var(--fi);letter-spacing:-.02em;white-space:nowrap;pointer-events:none;user-select:none;transition:color .5s}
@@ -458,7 +458,7 @@ const SLOT=[[22,22,'clamp(70px,9vw,140px)',0],[79,18,'clamp(60px,7vw,110px)',1],
 const vit=$('#inicio');let vi=0,busy=false;
 function paint(){
   const f=FL[vi];
-  vit.style.setProperty('--a',f.a);vit.style.setProperty('--b',f.b);vit.style.setProperty('--fi',f.fi);
+  vit.style.setProperty('--fi',f.fi);
   $('#vName').innerHTML=[...f.name].map((ch,i)=>`<span style="--i:${i}">${ch}</span>`).join('');
   $('#vImg').src='img/'+f.id+'.webp';$('#vImg').alt='Cheesecake de '+f.name;
   $('#vIngs').innerHTML=SLOT.map((s,i)=>`<span class="ing${s[3]?' back':''}" style="left:${s[0]}%;top:${s[1]}%;--w:${s[2]};--s:${(i%3)*60}ms"><img src="img/ing/${f.id}${i}.webp" alt="" style="--t:${4+i*.6}s;--d:${-i*.8}s;--r:${i%2?8:-8}deg"></span>`).join('');
