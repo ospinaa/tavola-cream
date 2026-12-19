@@ -248,10 +248,14 @@ html,body{overflow-x:clip}
 details{border-bottom:2px solid var(--wine);padding:6px 0}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;font:400 23px var(--serif);color:var(--wine)}
 summary::after{content:"+";font:400 30px var(--sans)}
-details[open] summary::after{content:"–"}
+details[open]>summary::after{content:"–"}
 details p{margin:0 0 14px;color:var(--mute)}
-.faq h3{font:700 30px var(--hand);color:var(--wine);margin:30px 0 4px}
-.faq h3:first-of-type{margin-top:6px}
+details.grp>summary{font:700 clamp(28px,3.4vw,34px) var(--hand);min-height:72px}
+details.grp>summary::after{font-size:34px}
+details.grp[open]>summary{color:var(--wine)}
+.qs{padding:0 0 10px clamp(8px,2vw,18px)}
+.qs details:last-child{border-bottom:0}
+.qs summary{font-size:21px}
 .faq a{color:var(--wine);font-weight:600}
 
 footer{background:var(--wine);color:var(--cream);padding:60px 0 30px}
@@ -397,19 +401,28 @@ aside.cart.open{transform:none}
   <div class="wrap">
     <div class="faq">
       <h2 style="margin-bottom:16px">Preguntas frecuentes</h2>
-      <h3>Pedidos y entregas</h3>
-      <details><summary>¿Cuándo realizan las entregas?</summary><p>Contamos con disponibilidad para entregas según el inventario y los requerimientos de cada cliente. Si el producto está disponible y el pedido es inmediato, coordinamos su despacho en el menor tiempo posible. También puedes programar tu entrega para una fecha y horario específicos, según disponibilidad.</p></details>
-      <details><summary>¿Cuánto cuesta el domicilio?</summary><p>El costo del domicilio varía según la distancia y la zona de entrega. Al momento de realizar tu pedido, te informaremos el valor correspondiente.</p><p>En pedidos superiores a <span class="freeamt">$120.000</span>, ofrecemos domicilio gratuito en determinadas zonas de Cali.</p></details>
-      <details><summary>¿Con cuánta anticipación debo realizar mi pedido?</summary><p>Los pedidos pueden programarse con anticipación, sujetos a disponibilidad. Para tortas familiares y pedidos especiales, recomendamos consultar previamente.</p></details>
-      <details><summary>¿Puedo recoger mi pedido?</summary><p>Sí. Puedes coordinar directamente con nosotros la recogida de tu pedido, previa confirmación del horario y lugar de entrega.</p></details>
-      <h3>Productos y conservación</h3>
-      <details><summary>¿Qué sabores tienen disponibles?</summary><p>Nuestros sabores varían según la propuesta de temporada y las creaciones disponibles. Consulta nuestro <a href="#menu">menú actualizado</a> para conocer la oferta vigente.</p></details>
-      <details><summary>¿Cuánto tiempo duran los cheesecakes?</summary><p>Nuestros cheesecakes, tanto en presentación individual como familiar, tienen una vida útil de hasta 15 días, siempre que se mantengan bajo las condiciones de conservación indicadas: refrigeración constante a una temperatura no superior a 4 °C.</p></details>
-      <details><summary>¿Los productos contienen alérgenos?</summary><p>Nuestros productos pueden contener ingredientes alergénicos como leche, gluten, huevos y frutos secos, dependiendo de su preparación. Si tienes alguna alergia o restricción alimentaria, te recomendamos consultarnos antes de realizar tu pedido para verificar los ingredientes de cada producto.</p></details>
-      <h3>Compras y atención comercial</h3>
-      <details><summary>¿Qué medios de pago reciben?</summary><p>Aceptamos pagos mediante transferencia Nequi y llaves de Bre-B. Al confirmar tu pedido, te compartiremos los datos necesarios para realizar el pago.</p></details>
-      <details><summary>¿Cómo puedo realizar un pedido?</summary><p>Puedes realizar tu pedido a través de nuestros canales de atención, especialmente WhatsApp e Instagram. Te asesoraremos sobre los productos disponibles y coordinaremos los detalles de tu compra.</p></details>
-      <details><summary>¿Venden al por mayor?</summary><p>Sí. En Tavola contamos con alternativas para atender eventos, celebraciones, reuniones y pedidos de alto volumen.</p><p>También desarrollamos propuestas comerciales para establecimientos gastronómicos y negocios interesados en incorporar nuestros productos a su oferta. Para conocer las condiciones de distribución y venta al por mayor, puedes comunicarte con nosotros al <a href="https://wa.me/573057637671">305 763 7671</a> o al <a href="https://wa.me/573136871669">313 687 1669</a>.</p></details>
+      <details class="grp"><summary>Pedidos y entregas</summary>
+        <div class="qs">
+        <details><summary>¿Cuándo realizan las entregas?</summary><p>Contamos con disponibilidad para entregas según el inventario y los requerimientos de cada cliente. Si el producto está disponible y el pedido es inmediato, coordinamos su despacho en el menor tiempo posible. También puedes programar tu entrega para una fecha y horario específicos, según disponibilidad.</p></details>
+        <details><summary>¿Cuánto cuesta el domicilio?</summary><p>El costo del domicilio varía según la distancia y la zona de entrega. Al momento de realizar tu pedido, te informaremos el valor correspondiente.</p><p>En pedidos superiores a <span class="freeamt">$120.000</span>, ofrecemos domicilio gratuito en determinadas zonas de Cali.</p></details>
+        <details><summary>¿Con cuánta anticipación debo realizar mi pedido?</summary><p>Los pedidos pueden programarse con anticipación, sujetos a disponibilidad. Para tortas familiares y pedidos especiales, recomendamos consultar previamente.</p></details>
+        <details><summary>¿Puedo recoger mi pedido?</summary><p>Sí. Puedes coordinar directamente con nosotros la recogida de tu pedido, previa confirmación del horario y lugar de entrega.</p></details>
+        </div>
+      </details>
+      <details class="grp"><summary>Productos y conservación</summary>
+        <div class="qs">
+        <details><summary>¿Qué sabores tienen disponibles?</summary><p>Nuestros sabores varían según la propuesta de temporada y las creaciones disponibles. Consulta nuestro <a href="#menu">menú actualizado</a> para conocer la oferta vigente.</p></details>
+        <details><summary>¿Cuánto tiempo duran los cheesecakes?</summary><p>Nuestros cheesecakes, tanto en presentación individual como familiar, tienen una vida útil de hasta 15 días, siempre que se mantengan bajo las condiciones de conservación indicadas: refrigeración constante a una temperatura no superior a 4 °C.</p></details>
+        <details><summary>¿Los productos contienen alérgenos?</summary><p>Nuestros productos pueden contener ingredientes alergénicos como leche, gluten, huevos y frutos secos, dependiendo de su preparación. Si tienes alguna alergia o restricción alimentaria, te recomendamos consultarnos antes de realizar tu pedido para verificar los ingredientes de cada producto.</p></details>
+        </div>
+      </details>
+      <details class="grp"><summary>Compras y atención comercial</summary>
+        <div class="qs">
+        <details><summary>¿Qué medios de pago reciben?</summary><p>Aceptamos pagos mediante transferencia Nequi y llaves de Bre-B. Al confirmar tu pedido, te compartiremos los datos necesarios para realizar el pago.</p></details>
+        <details><summary>¿Cómo puedo realizar un pedido?</summary><p>Puedes realizar tu pedido a través de nuestros canales de atención, especialmente WhatsApp e Instagram. Te asesoraremos sobre los productos disponibles y coordinaremos los detalles de tu compra.</p></details>
+        <details><summary>¿Venden al por mayor?</summary><p>Sí. En Tavola contamos con alternativas para atender eventos, celebraciones, reuniones y pedidos de alto volumen.</p><p>También desarrollamos propuestas comerciales para establecimientos gastronómicos y negocios interesados en incorporar nuestros productos a su oferta. Para conocer las condiciones de distribución y venta al por mayor, puedes comunicarte con nosotros al <a href="https://wa.me/573057637671">305 763 7671</a> o al <a href="https://wa.me/573136871669">313 687 1669</a>.</p></details>
+        </div>
+      </details>
     </div>
   </div>
 </section>
