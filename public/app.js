@@ -29,7 +29,7 @@ const sizesOf=f=>[8,12].filter(k=>!(f.p&&k in f.p&&!f.p[k]));
 const picOf=f=>f.photo||'img/'+f.id+'.webp';
 const drivePic=u=>{u=String(u||'').trim();if(!u)return '';const m=u.match(/\/d\/([\w-]{20,})/)||u.match(/[?&]id=([\w-]{20,})/);return m?`https://lh3.googleusercontent.com/d/${m[1]}=w900`:''};
 const SZ={8:{label:'Clásico 8 oz',u:10000,packs:{18:144000}},12:{label:'Grande 12 oz',u:14000,packs:{18:216000}}};
-const CK={flv:['Frutos rojos','Café con oreo','Lulo','Maracuyá','Arequipe'],sizes:[{id:'p',n:'Pequeña',cm:18,g:'1.100 g',p:70000},{id:'m',n:'Mediana',cm:22,g:'1.600 g',p:100000},{id:'g',n:'Grande',cm:25,g:'2.200 g',p:120000}]};
+const CK={flv:['Frutos rojos','Café','Oreo','Lulo','Maracuyá','Arequipe'],sizes:[{id:'p',n:'Pequeña',cm:18,g:'1.100 g',p:70000},{id:'m',n:'Mediana',cm:22,g:'1.600 g',p:100000},{id:'g',n:'Grande',cm:25,g:'2.200 g',p:120000}]};
 /* where the six ingredient pieces sit around the cup: x%, y%, width, blurred */
 const SLOT=[[22,22,'clamp(70px,9vw,140px)',0],[79,18,'clamp(60px,7vw,110px)',1],[12,58,'clamp(80px,10vw,150px)',0],[87,52,'clamp(70px,8.5vw,130px)',0],[30,80,'clamp(50px,5vw,80px)',1],[71,78,'clamp(55px,6vw,90px)',0]];
 
@@ -85,7 +85,7 @@ const menuAdd=e=>{const b=e.target.closest('[data-add]');if(!b)return;const f=FL
 $('#rail').onclick=menuAdd;$('#season').onclick=menuAdd;
 
 let cs='m',cf=CK.flv[0];
-const CKIMG={'Frutos rojos':'torta','Café con oreo':'torta-cafe','Lulo':'torta-lulo','Maracuyá':'torta-maracuya','Arequipe':'torta-arequipe'};
+const CKIMG={'Frutos rojos':'torta','Café':'torta-cafe2','Oreo':'torta-cafe','Lulo':'torta-lulo','Maracuyá':'torta-maracuya','Arequipe':'torta-arequipe'};
 addEventListener('load',()=>setTimeout(()=>Object.values(CKIMG).forEach(n=>{new Image().src='img/'+n+'.webp'}),2500),{once:true});
 function renderCake(){
   if(isOut('Torta '+cf)){const ok=CK.flv.find(f=>!isOut('Torta '+f));if(ok)cf=ok}
